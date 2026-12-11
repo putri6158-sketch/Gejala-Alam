@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Petualangan Mengenal Gejala Alam - PAUD Kelompok B</title>
+  <style>
+    :root {
+      --primary: #FF7043;
+      --primary-dark: #E64A19;
+      --secondary: #29B6F6;
+      --secondary-dark: #0288D1;
+      --success: #66BB6A;
+      --success-dark: #388E3C;
+      --warning: #FFCA28;
+      --purple: #AB47BC;
+      --bg-sky: #E1F5FE;
+      --card-bg: #FFFFFF;
+      --text-main: #263238;
+      --text-muted: #546E7A;
+      --radius: 24px;
+      --shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #81D4FA 0%, #E1F5FE 50%, #DCEDC8 100%);
+      min-height: 100vh;
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    /* Header & Navigasi */
+    header {
+      background: #FFFFFF;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--primary-dark);
+    }
+
+    .nav-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 50px;
+      padding: 12px 22px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.18);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.18);
+    }
+
+    .btn-primary { background: var(--primary); }
+    .btn-secondary { background: var(--secondary); }
+    .btn-success { background: var(--success); }
+    .btn-warning { background: #FFA726; }
+    .btn-purple { background: var(--purple); }
+    .btn-dark { background: #455A64; }
+    .btn-sm { padding: 8px 16px; font-size: 0.95rem; }
+    .btn-lg { padding: 18px 36px; font-size: 1.4rem; }
+
+    /* Container Utama */
+    main {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Halaman Pembuka */
+    .hero-box {
+      background: #FFFFFF;
+      border-radius: 32px;
+      padding: 35px 25px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 6px solid #FFF59D;
+      margin-top: 15px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--primary-dark);
+      margin: 10px 0;
+      text-shadow: 2px 2px 0 #FFE082;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-scene {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      font-size: clamp(3rem, 7vw, 4.8rem);
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .float-anim { animation: float 3s ease-in-out infinite; display: inline-block; }
+    .float-anim:nth-child(2) { animation-delay: 0.5s; }
+    .float-anim:nth-child(3) { animation-delay: 1s; }
+    .float-anim:nth-child(4) { animation-delay: 1.5s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* Menu Utama */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .menu-card {
+      background: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 25px 15px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s;
+      border-bottom: 8px solid var(--secondary);
+    }
+
+    .menu-card:hover { transform: scale(1.03); }
+    .menu-card .icon { font-size: 4rem; display: block; margin-bottom: 10px; }
+    .menu-card h3 { margin: 5px 0; font-size: 1.35rem; color: var(--text-main); }
+    .menu-card p { margin: 0; font-size: 0.95rem; color: var(--text-muted); }
+
+    /* Grid Materi Gejala Alam */
+    .materi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-top: 15px;
+    }
+
+    .materi-item {
+      background: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s;
+      border: 4px solid transparent;
+    }
+
+    .materi-item:hover {
+      transform: translateY(-5px);
+      border-color: var(--warning);
+    }
+
+    .materi-emoji {
+      font-size: 4.5rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    /* Animasi Khusus Tiap Gejala Alam */
+    .anim-spin { animation: spinSlow 8s linear infinite; }
+    .anim-bounce { animation: bounce 1.5s infinite; }
+    .anim-shake { animation: shake 0.6s infinite; }
+    .anim-sway { animation: sway 2s ease-in-out infinite; }
+    .anim-flash { animation: flash 1.4s infinite; }
+
+    @keyframes spinSlow { 100% { transform: rotate(360deg); } }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(8deg); }
+    }
+    @keyframes flash {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.15); }
+    }
+
+    /* Modal / Kartu Detail Materi */
+    .detail-card {
+      background: #FFFFFF;
+      border-radius: 30px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      max-width: 650px;
+      margin: 20px auto;
+      border: 6px solid var(--secondary);
+    }
+
+    .detail-illustration {
+      font-size: 6.5rem;
+      margin: 10px 0;
+      display: inline-block;
+    }
+
+    .detail-desc {
+      font-size: 1.35rem;
+      line-height: 1.6;
+      background: #F1F8E9;
+      padding: 18px;
+      border-radius: 20px;
+      margin: 15px 0;
+    }
+
+    /* Permainan & Kuis */
+    .game-box {
+      background: #FFFFFF;
+      border-radius: 28px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .game-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .option-card {
+      background: #FFFDE7;
+      border: 4px solid #FFE082;
+      border-radius: 22px;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .option-card:hover { transform: scale(1.04); background: #FFF9C4; }
+    .option-card.correct { background: #C8E6C9; border-color: #43A047; }
+    .option-card.wrong { background: #FFCDD2; border-color: #E53935; }
+    .option-card .opt-emoji { font-size: 4rem; display: block; margin-bottom: 8px; }
+
+    /* Pengelompokan */
+    .bucket-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .bucket {
+      background: #E3F2FD;
+      border: 4px dashed var(--secondary);
+      border-radius: 24px;
+      padding: 20px;
+      cursor: pointer;
+      min-height: 160px;
+    }
+
+    .bucket:hover { background: #BBDEFB; }
+
+    /* Keselamatan */
+    .safety-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 15px;
+    }
+
+    .safety-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: var(--shadow);
+      border-left: 10px solid var(--success);
+      flex-wrap: wrap;
+    }
+
+    .safety-icon { font-size: 4rem; }
+    .safety-text { flex: 1; min-width: 220px; }
+    .safety-text h3 { margin: 0 0 6px; color: var(--success-dark); font-size: 1.3rem; }
+    .safety-text p { margin: 0; font-size: 1.15rem; }
+
+    /* Form Evaluasi Guru */
+    .teacher-panel {
+      background: #FFFFFF;
+      border-radius: 28px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 2px solid #CFD8DC;
+      font-size: 1rem;
+    }
+
+    .doc-links {
+      background: #FFF8E1;
+      border: 2px solid #FFD54F;
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .feedback-banner {
+      padding: 15px;
+      border-radius: 18px;
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-top: 15px;
+      display: none;
+    }
+
+    .feedback-banner.show { display: block; }
+    .fb-success { background: #C8E6C9; color: #1B5E20; }
+    .fb-retry { background: #FFE0B2; color: #E65100; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid #CFD8DC;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th { background: #ECEFF1; }
+
+    @media (max-width: 600px) {
+      .bucket-wrap { grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .nav-controls .btn { width: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER NAVIGASI -->
+  <header>
+    <div class="brand">
+      <span>🌈</span>
+      <span>Gejala Alam PAUD</span>
+    </div>
+    <div class="nav-controls">
+      <button class="btn btn-secondary btn-sm" onclick="goScreen('screen-home')">🏠 Awal</button>
+      <button class="btn btn-primary btn-sm" onclick="goScreen('screen-menu')">🧭 Menu</button>
+      <button id="btn-sound" class="btn btn-success btn-sm" onclick="toggleAudio()">🔊 Suara: ON</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HALAMAN PEMBUKA -->
+    <section id="screen-home" class="screen active">
+      <div class="hero-box">
+        <div class="hero-scene">
+          <span class="float-anim">☀️</span>
+          <span class="float-anim">🌈</span>
+          <span class="float-anim">🌧️</span>
+          <span class="float-anim">🌋</span>
+        </div>
+        <h1 class="hero-title">PETUALANGAN MENGENAL GEJALA ALAM</h1>
+        <p class="hero-subtitle">Belajar Sambil Bermain untuk Anak PAUD Kelompok B (Usia 5–6 Tahun)</p>
+        <button class="btn btn-primary btn-lg" onclick="startAdventure()">
+          🚀 Mulai Petualangan
+        </button>
+      </div>
+    </section>
+
+    <!-- MENU UTAMA -->
+    <section id="screen-menu" class="screen">
+      <h2 style="text-align:center; color:#0277BD; font-size:1.8rem;">Pilih Petualanganmu! 🌟</h2>
+      <div class="menu-grid">
+        <div class="menu-card" style="border-color:#29B6F6;" onclick="goScreen('screen-materi')">
+          <span class="icon">🌦️</span>
+          <h3>1. Mengenal Gejala Alam</h3>
+          <p>Lihat gambar bergerak & dengarkan ceritanya</p>
+        </div>
+        <div class="menu-card" style="border-color:#FFA726;" onclick="openGames()">
+          <span class="icon">🎮</span>
+          <h3>2. Permainan Seru</h3>
+          <p>Cocokkan gambar, tebak suara & kelompokkan</p>
+        </div>
+        <div class="menu-card" style="border-color:#AB47BC;" onclick="startQuiz()">
+          <span class="icon">🏆</span>
+          <h3>3. Kuis Ceria</h3>
+          <p>10 pertanyaan seru berhadiah bintang!</p>
+        </div>
+        <div class="menu-card" style="border-color:#66BB6A;" onclick="goScreen('screen-safety')">
+          <span class="icon">🛡️</span>
+          <h3>4. Aku Anak Aman</h3>
+          <p>Cara menjaga diri saat terjadi gejala alam</p>
+        </div>
+        <div class="menu-card" style="border-color:#78909C;" onclick="goScreen('screen-teacher')">
+          <span class="icon">👩‍🏫</span>
+          <h3>5. Menu Guru</h3>
+          <p>Catatan evaluasi & panduan pembelajaran</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MENU PENGENALAN GEJALA ALAM -->
+    <section id="screen-materi" class="screen">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="color:#0277BD; margin:0;">🌦️ Mengenal 8 Gejala Alam</h2>
+        <button class="btn btn-warning btn-sm" onclick="goScreen('screen-menu')">⬅️ Kembali ke Menu</button>
+      </div>
+      <p>Sentuh gambar gejala alam di bawah ini untuk melihat dan mendengarkan penjelasannya!</p>
+
+      <div id="materi-list" class="materi-grid"></div>
+
+      <!-- Kartu Detail Materi -->
+      <div id="materi-detail" class="detail-card" style="display:none;">
+        <div id="detail-emoji" class="detail-illustration"></div>
+        <h2 id="detail-title" style="font-size:2rem; color:#E64A19; margin:5px 0;"></h2>
+        <div id="detail-desc" class="detail-desc"></div>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-success" onclick="speakCurrentMateri()">🔊 Dengarkan Suara</button>
+          <button class="btn btn-secondary" onclick="closeMateriDetail()">🔙 Pilih Lainnya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MENU PERMAINAN EDUKATIF -->
+    <section id="screen-games" class="screen">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="color:#EF6C00; margin:0;">🎮 Permainan Edukatif</h2>
+        <button class="btn btn-warning btn-sm" onclick="goScreen('screen-menu')">⬅️ Kembali ke Menu</button>
+      </div>
+
+      <div class="game-tabs" style="margin-top:15px;">
+        <button class="btn btn-primary btn-sm" onclick="loadGame(1)">1️⃣ Cocokkan Gambar</button>
+        <button class="btn btn-secondary btn-sm" onclick="loadGame(2)">2️⃣ Tebak Suara</button>
+        <button class="btn btn-purple btn-sm" onclick="loadGame(3)">3️⃣ Kelompokkan</button>
+        <button class="btn btn-success btn-sm" onclick="loadGame(4)">4️⃣ Tebak Cerita</button>
+      </div>
+
+      <div id="game-area" class="game-box"></div>
+    </section>
+
+    <!-- 4. MENU KUIS -->
+    <section id="screen-quiz" class="screen">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="color:#8E24AA; margin:0;">🏆 Kuis Ceria Gejala Alam</h2>
+        <button class="btn btn-warning btn-sm" onclick="goScreen('screen-menu')">⬅️ Kembali ke Menu</button>
+      </div>
+
+      <div id="quiz-area" class="game-box"></div>
+    </section>
+
+    <!-- 5. MENU KESELAMATAN SEDERHANA -->
+    <section id="screen-safety" class="screen">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="color:#2E7D32; margin:0;">🛡️ Aku Anak Aman & Hebat</h2>
+        <button class="btn btn-warning btn-sm" onclick="goScreen('screen-menu')">⬅️ Kembali ke Menu</button>
+      </div>
+      <p>Jangan takut ya! Jika terjadi gejala alam, lakukan langkah aman ini dan ikuti arahan Ibu/Bapak Guru atau orang tua:</p>
+
+      <div id="safety-list" class="safety-list"></div>
+    </section>
+
+    <!-- 6. MENU EVALUASI GURU -->
+    <section id="screen-teacher" class="screen">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="color:#37474F; margin:0;">👩‍🏫 Ruang Guru PAUD & Evaluasi</h2>
+        <button class="btn btn-warning btn-sm" onclick="goScreen('screen-menu')">⬅️ Kembali ke Menu</button>
+      </div>
+
+      <!-- Tautan Integrasi Google Workspace -->
+      <div class="doc-links" style="margin-top:15px;">
+        <div>
+          <strong>📚 Dokumen & Data Pembelajaran:</strong><br/>
+          <small>Pastikan tautan sudah diisi pada bagian konfigurasi kode.</small>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a id="link-gdoc" href="#" target="_blank" class="btn btn-secondary btn-sm" onclick="checkLink(event, 'Google Dokumen')">📄 Panduan & Materi (Google Docs)</a>
+          <a id="link-gsheet" href="#" target="_blank" class="btn btn-success btn-sm" onclick="checkLink(event, 'Google Spreadsheet')">📊 Data Nilai (Google Sheets)</a>
+        </div>
+      </div>
+
+      <div class="teacher-panel">
+        <h3>📝 Form Observasi Perkembangan Anak</h3>
+        <form id="eval-form" onsubmit="submitEvaluation(event)">
+          <div class="form-group">
+            <label>Nama atau Kode Anak:</label>
+            <input type="text" id="child-name" required placeholder="Contoh: Ananda Budi / B-01" />
+          </div>
+
+          <div class="form-group">
+            <label>1. Kemampuan Mengenali Gambar Gejala Alam:</label>
+            <select id="eval-1" required>
+              <option value="BB">BB - Belum Berkembang</option>
+              <option value="MB">MB - Mulai Berkembang</option>
+              <option value="BSH" selected>BSH - Berkembang Sesuai Harapan</option>
+              <option value="BSB">BSB - Berkembang Sangat Baik</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>2. Kemampuan Menyebutkan Nama Gejala Alam:</label>
+            <select id="eval-2" required>
+              <option value="BB">BB - Belum Berkembang</option>
+              <option value="MB">MB - Mulai Berkembang</option>
+              <option value="BSH" selected>BSH - Berkembang Sesuai Harapan</option>
+              <option value="BSB">BSB - Berkembang Sangat Baik</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>3. Kemampuan Mencocokkan Gambar & Permainan:</label>
+            <select id="eval-3" required>
+              <option value="BB">BB - Belum Berkembang</option>
+              <option value="MB">MB - Mulai Berkembang</option>
+              <option value="BSH" selected>BSH - Berkembang Sesuai Harapan</option>
+              <option value="BSB">BSB - Berkembang Sangat Baik</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>4. Kemampuan Menjawab Pertanyaan Kuis:</label>
+            <select id="eval-4" required>
+              <option value="BB">BB - Belum Berkembang</option>
+              <option value="MB">MB - Mulai Berkembang</option>
+              <option value="BSH" selected>BSH - Berkembang Sesuai Harapan</option>
+              <option value="BSB">BSB - Berkembang Sangat Baik</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Catatan Perkembangan Anak:</label>
+            <textarea id="child-notes" rows="3" placeholder="Tuliskan catatan khusus, misal: Anak sangat antusias saat menebak pelangi..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">💾 Simpan & Kirim ke Google Spreadsheet</button>
+        </form>
+
+        <div id="eval-status" class="feedback-banner"></div>
+
+        <h4 style="margin-top:25px;">📋 Riwayat Evaluasi Tersimpan di Perangkat (Offline Backup)</h4>
+        <div style="overflow-x:auto;">
+          <table id="local-records">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Nama Anak</th>
+                <th>Kenali</th>
+                <th>Sebut</th>
+                <th>Cocok</th>
+                <th>Jawab</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =========================================================================
+       KONFIGURASI INTEGRASI GOOGLE WORKSPACE (ISI LINK ANDA DI SINI)
+       ========================================================================= */
+    const CONFIG = {
+      GOOGLE_SPREADSHEET_URL: "[MASUKKAN LINK GOOGLE SPREADSHEET]",
+      GOOGLE_DOCS_URL: "[MASUKKAN LINK GOOGLE DOKUMEN]",
+      APPS_SCRIPT_WEB_APP_URL: "[MASUKKAN URL SETELAH DEPLOYMENT]"
+    };
+
+    /* =========================================================================
+       DATA MATERI GEJALA ALAM (8 TOPIK)
+       ========================================================================= */
+    const GEJALA_ALAM = [
+      {
+        id: "siang-malam",
+        nama: "Siang dan Malam",
+        emoji: "☀️🌙",
+        anim: "anim-spin",
+        kategori: "cuaca",
+        deskripsi: "Saat siang hari, matahari bersinar terang sehingga langit cerah dan hangat. Saat malam hari, matahari terbenam, langit menjadi gelap, dan muncul bulan serta bintang.",
+        tanya: "Kapan matahari bersinar terang dan langit menjadi cerah?"
+      },
+      {
+        id: "hujan",
+        nama: "Hujan",
+        emoji: "🌧️",
+        anim: "anim-bounce",
+        kategori: "cuaca",
+        deskripsi: "Hujan adalah titik-titik air yang turun dari awan mendung di langit. Hujan menyirami tanaman agar tumbuh subur dan membuat udara terasa sejuk.",
+        tanya: "Apa yang turun dari awan mendung dan membasahi bumi?"
+      },
+      {
+        id: "pelangi",
+        nama: "Pelangi",
+        emoji: "🌈",
+        anim: "anim-sway",
+        kategori: "cuaca",
+        deskripsi: "Pelangi adalah lengkungan cahaya warna-warni yang indah di langit. Pelangi muncul setelah hujan reda saat sinar matahari menyinari tetesan air hujan.",
+        tanya: "Lengkungan warna-warni yang indah di langit setelah hujan disebut apa?"
+      },
+      {
+        id: "angin",
+        nama: "Angin",
+        emoji: "🌬️🍃",
+        anim: "anim-sway",
+        kategori: "cuaca",
+        deskripsi: "Angin adalah udara yang bergerak. Kita tidak bisa melihat angin, tetapi kita bisa merasakannya saat menerpa wajah dan melihat daun-daun bergoyang.",
+        tanya: "Udara yang bergerak dan membuat daun pohon bergoyang disebut apa?"
+      },
+      {
+        id: "petir",
+        nama: "Petir dan Guntur",
+        emoji: "⛈️⚡",
+        anim: "anim-flash",
+        kategori: "cuaca",
+        deskripsi: "Petir adalah kilatan cahaya terang di langit saat hujan lebat. Setelah kilatan petir, terdengar suara menggelegar yang disebut guntur.",
+        tanya: "Kilatan cahaya terang di langit saat hujan lebat disebut apa?"
+      },
+      {
+        id: "banjir",
+        nama: "Banjir",
+        emoji: "🌊🏠",
+        anim: "anim-bounce",
+        kategori: "alam",
+        deskripsi: "Banjir terjadi ketika air meluap menggenangi daratan karena hujan turun sangat deras terus-menerus atau saluran air tersumbat sampah.",
+        tanya: "Keadaan ketika air meluap menggenangi jalan dan rumah disebut apa?"
+      },
+      {
+        id: "gunung-meletus",
+        nama: "Gunung Meletus",
+        emoji: "🌋",
+        anim: "anim-shake",
+        kategori: "alam",
+        deskripsi: "Gunung meletus terjadi ketika gunung berapi mengeluarkan asap tebal, abu, dan lahar panas dari dalam perut bumi.",
+        tanya: "Peristiwa gunung mengeluarkan asap tebal dan abu panas disebut apa?"
+      },
+      {
+        id: "gempa-bumi",
+        nama: "Gempa Bumi",
+        emoji: "🫨🏘️",
+        anim: "anim-shake",
+        kategori: "alam",
+        deskripsi: "Gempa bumi adalah getaran atau guncangan yang terasa di permukaan tanah karena pergerakan di dalam bumi.",
+        tanya: "Getaran atau guncangan yang terasa di permukaan tanah disebut apa?"
+      }
+    ];
+
+    /* =========================================================================
+       DATA KESELAMATAN SEDERHANA
+       ========================================================================= */
+    const SAFETY_DATA = [
+      {
+        emoji: "☔🏠",
+        judul: "Saat Hujan Deras",
+        pesan: "Segera berteduh dan berlindung di dalam rumah atau ruangan yang aman agar tidak kedinginan dan sakit."
+      },
+      {
+        emoji: "⚡🚪",
+        judul: "Saat Ada Petir",
+        pesan: "Masuk ke dalam bangunan, jauhi lapangan terbuka, dan jangan berteduh di bawah pohon tinggi."
+      },
+      {
+        emoji: "🌊🤝",
+        judul: "Saat Terjadi Banjir",
+        pesan: "Menjauh dari genangan air banjir, jangan bermain air banjir, dan ikuti arahan orang dewasa."
+      },
+      {
+        emoji: "🫨🪑",
+        judul: "Saat Terjadi Gempa Bumi",
+        pesan: "Tetap tenang, lindungi kepala, berlindung di bawah meja yang kuat, dan ikuti petunjuk Ibu/Bapak Guru."
+      },
+      {
+        emoji: "🌋😷",
+        judul: "Saat Gunung Meletus",
+        pesan: "Gunakan masker agar tidak menghirup abu, dan ikuti arahan petugas serta orang dewasa menuju tempat aman."
+      }
+    ];
+
+    /* =========================================================================
+       DATA KUIS (10 PERTANYAAN)
+       ========================================================================= */
+    const QUIZ_QUESTIONS = [
+      { q: "Saat malam hari tiba, benda langit apa yang bersinar di langit gelap?", opts: [{t:"Bulan dan Bintang", e:"🌙"}, {t:"Matahari Terik", e:"☀️"}, {t:"Pelangi", e:"🌈"}], ans: 0 },
+      { q: "Gejala alam apa yang memiliki banyak warna indah setelah hujan?", opts: [{t:"Angin", e:"🌬️"}, {t:"Pelangi", e:"🌈"}, {t:"Gempa", e:"🫨"}], ans: 1 },
+      { q: "Apa yang membuat daun-daun pohon bergoyang dan layang-layang terbang?", opts: [{t:"Angin", e:"🍃"}, {t:"Banjir", e:"🌊"}, {t:"Gunung", e:"🌋"}], ans: 0 },
+      { q: "Kilatan cahaya terang di langit saat hujan lebat disebut...", opts: [{t:"Pelangi", e:"🌈"}, {t:"Petir", e:"⚡"}, {t:"Bulan", e:"🌙"}], ans: 1 },
+      { q: "Jika membuang sampah sembarangan ke sungai, saat hujan deras bisa terjadi...", opts: [{t:"Banjir", e:"🌊"}, {t:"Pelangi", e:"🌈"}, {t:"Siang Hari", e:"☀️"}], ans: 0 },
+      { q: "Saat tanah terasa bergetar dan bergoyang, gejala alam apa yang terjadi?", opts: [{t:"Hujan", e:"🌧️"}, {t:"Gempa Bumi", e:"🫨"}, {t:"Pelangi", e:"🌈"}], ans: 1 },
+      { q: "Gunung berapi yang mengeluarkan asap tebal dan abu disebut...", opts: [{t:"Gunung Meletus", e:"🌋"}, {t:"Angin Sepoi", e:"🌬️"}, {t:"Malam Hari", e:"🌙"}], ans: 0 },
+      { q: "Apa yang harus kita lakukan saat terjadi petir di luar rumah?", opts: [{t:"Main di lapangan", e:"⚽"}, {t:"Masuk ke dalam rumah", e:"🏠"}, {t:"Berdiri di bawah pohon", e:"🌳"}], ans: 1 },
+      { q: "Saat terjadi gempa bumi di sekolah, siapa yang harus kita ikuti arahannya?", opts: [{t:"Ibu dan Bapak Guru", e:"👩‍🏫"}, {t:"Lari sendirian", e:"🏃"}, {t:"Bersembunyi diam-diam", e:"🙈"}], ans: 0 },
+      { q: "Hujan sangat bermanfaat bagi tumbuhan karena membuat tanaman menjadi...", opts: [{t:"Layu", e:"🥀"}, {t:"Tumbuh Subur", e:"🌱"}, {t:"Kering", e:"🍂"}], ans: 1 }
+    ];
+
+    /* =========================================================================
+       SISTEM AUDIO (WEB SPEECH & WEB AUDIO API - OFFLINE READY)
+       ========================================================================= */
+    let soundEnabled = true;
+    let currentMateriObj = null;
+
+    function toggleAudio() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("btn-sound");
+      btn.textContent = soundEnabled ? "🔊 Suara: ON" : "🔇 Suara: OFF";
+      btn.className = soundEnabled ? "btn btn-success btn-sm" : "btn btn-dark btn-sm";
+      if (!soundEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakText(text) {
+      if (!soundEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "id-ID";
+      utter.rate = 0.92; // Sedikit lebih lambat agar jelas bagi anak PAUD
+      utter.pitch = 1.15; // Nada ramah anak
+      window.speechSynthesis.speak(utter);
+    }
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === "success") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.12); // E5
+          osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.24); // G5
+          gain.gain.setValueAtTime(0.2, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.45);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.45);
+        } else if (type === "error") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(300, ctx.currentTime);
+          osc.frequency.setValueAtTime(240, ctx.currentTime + 0.15);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.35);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, ctx.currentTime);
+          gain.gain.setValueAtTime(0.1, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.15);
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       NAVIGASI LAYAR
+       ========================================================================= */
+    function goScreen(screenId) {
+      playTone("click");
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startAdventure() {
+      playTone("success");
+      speakText("Selamat datang di Petualangan Mengenal Gejala Alam! Ayo pilih petualanganmu!");
+      goScreen("screen-menu");
+    }
+
+    /* =========================================================================
+       RENDER MATERI GEJALA ALAM
+       ========================================================================= */
+    function initMateri() {
+      const container = document.getElementById("materi-list");
+      container.innerHTML = "";
+      GEJALA_ALAM.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "materi-item";
+        div.innerHTML = `
+          <span class="materi-emoji ${item.anim}">${item.emoji}</span>
+          <h3 style="margin:5px 0; color:#0277BD;">${item.nama}</h3>
+        `;
+        div.onclick = () => showMateriDetail(item);
+        container.appendChild(div);
+      });
+    }
+
+    function showMateriDetail(item) {
+      currentMateriObj = item;
+      document.getElementById("materi-list").style.display = "none";
+      const detail = document.getElementById("materi-detail");
+      detail.style.display = "block";
+
+      const emojiEl = document.getElementById("detail-emoji");
+      emojiEl.textContent = item.emoji;
+      emojiEl.className = `detail-illustration ${item.anim}`;
+
+      document.getElementById("detail-title").textContent = item.nama;
+      document.getElementById("detail-desc").textContent = item.deskripsi;
+
+      speakText(`${item.nama}. ${item.deskripsi}`);
+    }
+
+    function speakCurrentMateri() {
+      if (currentMateriObj) {
+        speakText(`${currentMateriObj.nama}. ${currentMateriObj.deskripsi}`);
+      }
+    }
+
+    function closeMateriDetail() {
+      document.getElementById("materi-detail").style.display = "none";
+      document.getElementById("materi-list").style.display = "grid";
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    /* =========================================================================
+       PERMAINAN EDUKATIF (4 MODE)
+       ========================================================================= */
+    function openGames() {
+      goScreen("screen-games");
+      loadGame(1);
+    }
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function loadGame(mode) {
+      const area = document.getElementById("game-area");
+      const target = GEJALA_ALAM[Math.floor(Math.random() * GEJALA_ALAM.length)];
+      const distractors = shuffle(GEJALA_ALAM.filter(x => x.id !== target.id)).slice(0, 2);
+      const choices = shuffle([target, ...distractors]);
+
+      if (mode === 1) {
+        // 1. Mencocokkan gambar dengan nama
+        speakText(`Manakah gambar yang menunjukkan ${target.nama}?`);
+        area.innerHTML = `
+          <h3>🎯 Cocokkan Gambar dengan Namanya!</h3>
+          <p style="font-size:1.4rem; color:#E64A19; font-weight:bold;">Sentuh gambar: "${target.nama}"</p>
+          <button class="btn btn-secondary btn-sm" onclick="speakText('Sentuh gambar ${target.nama}')">🔊 Ulangi Suara</button>
+          <div class="options-grid">
+            ${choices.map(c => `
+              <div class="option-card" onclick="checkGameChoice(this, '${c.id === target.id}', 1)">
+                <span class="opt-emoji">${c.emoji}</span>
+              </div>
+            `).join("")}
+          </div>
+          <div id="game-fb" class="feedback-banner"></div>
+        `;
+      } else if (mode === 2) {
+        // 2. Memilih gambar sesuai suara/deskripsi
+        speakText(`Dengarkan baik-baik! ${target.deskripsi} Gambar manakah itu?`);
+        area.innerHTML = `
+          <h3>👂 Tebak Gambar dari Suara!</h3>
+          <p style="font-size:1.15rem; background:#E1F5FE; padding:12px; border-radius:16px;">"${target.deskripsi}"</p>
+          <button class="btn btn-success btn-sm" onclick="speakText('${target.deskripsi}')">🔊 Dengarkan Lagi</button>
+          <div class="options-grid">
+            ${choices.map(c => `
+              <div class="option-card" onclick="checkGameChoice(this, '${c.id === target.id}', 2)">
+                <span class="opt-emoji">${c.emoji}</span>
+                <span>${c.nama}</span>
+              </div>
+            `).join("")}
+          </div>
+          <div id="game-fb" class="feedback-banner"></div>
+        `;
+      } else if (mode === 3) {
+        // 3. Mengelompokkan gejala alam
+        speakText(`Ayo kelompokkan! ${target.nama} termasuk perubahan cuaca di langit atau peristiwa bumi dan bencana alam?`);
+        area.innerHTML = `
+          <h3>🗂️ Kelompokkan Gejala Alam Ini!</h3>
+          <div style="font-size:5rem; margin:10px 0;">${target.emoji}</div>
+          <h3 style="color:#0277BD;">${target.nama}</h3>
+          <p>Sentuh kotak kelompok yang tepat di bawah ini:</p>
+          <div class="bucket-wrap">
+            <div class="bucket" onclick="checkBucket('${target.kategori === 'cuaca'}')">
+              <div style="font-size:3rem;">🌤️</div>
+              <h4>Cuaca & Langit</h4>
+              <small>(Siang Malam, Hujan, Pelangi, Angin, Petir)</small>
+            </div>
+            <div class="bucket" onclick="checkBucket('${target.kategori === 'alam'}')">
+              <div style="font-size:3rem;">🌍</div>
+              <h4>Peristiwa Bumi & Air</h4>
+              <small>(Banjir, Gunung Meletus, Gempa Bumi)</small>
+            </div>
+          </div>
+          <div id="game-fb" class="feedback-banner"></div>
+        `;
+      } else if (mode === 4) {
+        // 4. Menjawab pertanyaan sederhana melalui pilihan gambar
+        speakText(target.tanya);
+        area.innerHTML = `
+          <h3>❓ Jawab Pertanyaan dengan Gambar!</h3>
+          <p style="font-size:1.3rem; font-weight:bold; color:#2E7D32;">${target.tanya}</p>
+          <button class="btn btn-secondary btn-sm" onclick="speakText('${target.tanya}')">🔊 Dengarkan Pertanyaan</button>
+          <div class="options-grid">
+            ${choices.map(c => `
+              <div class="option-card" onclick="checkGameChoice(this, '${c.id === target.id}', 4)">
+                <span class="opt-emoji">${c.emoji}</span>
+                <span>${c.nama}</span>
+              </div>
+            `).join("")}
+          </div>
+          <div id="game-fb" class="feedback-banner"></div>
+        `;
+      }
+    }
+
+    function checkGameChoice(el, isCorrectStr, mode) {
+      const fb = document.getElementById("game-fb");
+      if (isCorrectStr === "true") {
+        el.classList.add("correct");
+        playTone("success");
+        fb.className = "feedback-banner show fb-success";
+        fb.innerHTML = `🌟 Hebat! Jawabanmu benar! <br><button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="loadGame(${mode})">Main Lagi ➡️</button>`;
+        speakText("Hebat! Jawabanmu benar!");
+      } else {
+        el.classList.add("wrong");
+        playTone("error");
+        fb.className = "feedback-banner show fb-retry";
+        fb.textContent = "💪 Ayo coba lagi, kamu pasti bisa!";
+        speakText("Ayo coba lagi, kamu pasti bisa!");
+      }
+    }
+
+    function checkBucket(isCorrectStr) {
+      const fb = document.getElementById("game-fb");
+      if (isCorrectStr === "true") {
+        playTone("success");
+        fb.className = "feedback-banner show fb-success";
+        fb.innerHTML = `🎉 Pintar sekali! Kelompoknya benar! <br><button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="loadGame(3)">Soal Berikutnya ➡️</button>`;
+        speakText("Pintar sekali! Kelompoknya benar!");
+      } else {
+        playTone("error");
+        fb.className = "feedback-banner show fb-retry";
+        fb.textContent = "😊 Hampir tepat! Coba pilih kotak satunya ya.";
+        speakText("Hampir tepat! Coba pilih kotak satunya ya.");
+      }
+    }
+
+    /* =========================================================================
+       MENU KUIS (10 SOAL)
+       ========================================================================= */
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnsweredCurrent = false;
+
+    function startQuiz() {
+      quizIndex = 0;
+      quizScore = 0;
+      goScreen("screen-quiz");
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const area = document.getElementById("quiz-area");
+      if (quizIndex >= QUIZ_QUESTIONS.length) {
+        playTone("success");
+        const msg = quizScore >= 8
+          ? "Luar biasa! Kamu Bintang Gejala Alam yang sangat pintar! 🌟🌟🌟"
+          : "Hebat sekali sudah menyelesaikan semua kuis! Terus semangat belajar ya! 🌟🌟";
+        speakText(`Selamat! Kamu menjawab benar ${quizScore} dari ${QUIZ_QUESTIONS.length} pertanyaan. ${msg}`);
+        area.innerHTML = `
+          <div style="font-size:5rem;">🏆🎉</div>
+          <h2 style="color:#E64A19;">Petualangan Kuis Selesai!</h2>
+          <p style="font-size:1.6rem; font-weight:bold;">Jawaban Benar: ${quizScore} dari ${QUIZ_QUESTIONS.length}</p>
+          <p style="font-size:1.25rem; background:#FFF9C4; padding:15px; border-radius:18px;">${msg}</p>
+          <button class="btn btn-primary btn-lg" onclick="startQuiz()">🔄 Ulangi Kuis</button>
+        `;
+        return;
+      }
+
+      quizAnsweredCurrent = false;
+      const item = QUIZ_QUESTIONS[quizIndex];
+      speakText(`Pertanyaan nomor ${quizIndex + 1}. ${item.q}`);
+
+      area.innerHTML = `
+        <div style="display:flex; justify-content:space-between; font-weight:bold; color:#546E7A;">
+          <span>Soal ${quizIndex + 1} dari ${QUIZ_QUESTIONS.length}</span>
+          <span>⭐ Benar: ${quizScore}</span>
+        </div>
+        <h3 style="font-size:1.4rem; margin:15px 0;">${item.q}</h3>
+        <button class="btn btn-secondary btn-sm" onclick="speakText('${item.q}')">🔊 Bacakan Soal</button>
+        <div class="options-grid">
+          ${item.opts.map((opt, idx) => `
+            <div class="option-card" onclick="answerQuiz(this, ${idx})">
+              <span class="opt-emoji">${opt.e}</span>
+              <span>${opt.t}</span>
+            </div>
+          `).join("")}
+        </div>
+        <div id="quiz-fb" class="feedback-banner"></div>
+      `;
+    }
+
+    function answerQuiz(el, idx) {
+      const item = QUIZ_QUESTIONS[quizIndex];
+      const fb = document.getElementById("quiz-fb");
+
+      if (idx === item.ans) {
+        if (!quizAnsweredCurrent) {
+          quizScore++;
+          quizAnsweredCurrent = true;
+        }
+        el.classList.add("correct");
+        playTone("success");
+        speakText("Hebat! Jawabanmu benar!");
+        fb.className = "feedback-banner show fb-success";
+        fb.innerHTML = `🌟 Hebat! Jawabanmu benar! <br><button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="nextQuiz()">Lanjut Soal Berikutnya ➡️</button>`;
+      } else {
+        el.classList.add("wrong");
+        playTone("error");
+        speakText("Belum tepat sayang, ayo semangat coba pilih jawaban lain!");
+        fb.className = "feedback-banner show fb-retry";
+        fb.textContent = "💛 Semangat! Ayo coba pilih jawaban yang lain ya!";
+      }
+    }
+
+    function nextQuiz() {
+      quizIndex++;
+      renderQuizQuestion();
+    }
+
+    /* =========================================================================
+       RENDER KESELAMATAN SEDERHANA
+       ========================================================================= */
+    function initSafety() {
+      const container = document.getElementById("safety-list");
+      container.innerHTML = "";
+      SAFETY_DATA.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "safety-card";
+        div.innerHTML = `
+          <div class="safety-icon">${item.emoji}</div>
+          <div class="safety-text">
+            <h3>${item.judul}</h3>
+            <p>${item.pesan}</p>
+          </div>
+          <button class="btn btn-success btn-sm" onclick="speakText('${item.judul}. ${item.pesan}')">🔊 Dengarkan</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    /* =========================================================================
+       EVALUASI GURU & INTEGRASI GOOGLE SPREADSHEET
+       ========================================================================= */
+    function initTeacherLinks() {
+      const docLink = document.getElementById("link-gdoc");
+      const sheetLink = document.getElementById("link-gsheet");
+      if (!CONFIG.GOOGLE_DOCS_URL.includes("[MASUKKAN")) docLink.href = CONFIG.GOOGLE_DOCS_URL;
+      if (!CONFIG.GOOGLE_SPREADSHEET_URL.includes("[MASUKKAN")) sheetLink.href = CONFIG.GOOGLE_SPREADSHEET_URL;
+      renderLocalRecords();
+    }
+
+    function checkLink(e, label) {
+      const href = e.currentTarget.getAttribute("href");
+      if (!href || href === "#") {
+        e.preventDefault();
+        alert(`Tautan ${label} belum diisi. Silakan tempelkan URL ${label} pada bagian CONFIG di dalam kode HTML.`);
+      }
+    }
+
+    async function submitEvaluation(e) {
+      e.preventDefault();
+      const statusEl = document.getElementById("eval-status");
+      const record = {
+        tanggal: new Date().toLocaleDateString("id-ID"),
+        nama: document.getElementById("child-name").value.trim(),
+        kenali: document.getElementById("eval-1").value,
+        sebut: document.getElementById("eval-2").value,
+        cocok: document.getElementById("eval-3").value,
+        jawab: document.getElementById("eval-4").value,
+        catatan: document.getElementById("child-notes").value.trim() || "-"
+      };
+
+      // 1. Simpan ke LocalStorage agar tetap aman meski offline
+      const existing = JSON.parse(localStorage.getItem("paud_eval_records") || "[]");
+      existing.unshift(record);
+      localStorage.setItem("paud_eval_records", JSON.stringify(existing));
+      renderLocalRecords();
+
+      // 2. Kirim ke Google Spreadsheet via Apps Script Web App jika URL sudah diisi
+      if (CONFIG.APPS_SCRIPT_WEB_APP_URL.includes("[MASUKKAN")) {
+        statusEl.className = "feedback-banner show fb-success";
+        statusEl.textContent = "✅ Data tersimpan di perangkat (Offline). Isi URL Apps Script di kode untuk mengirim otomatis ke Google Spreadsheet.";
+        document.getElementById("eval-form").reset();
+        return;
+      }
+
+      statusEl.className = "feedback-banner show fb-retry";
+      statusEl.textContent = "⏳ Sedang mengirim data ke Google Spreadsheet...";
+
+      try {
+        await fetch(CONFIG.APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        });
+        statusEl.className = "feedback-banner show fb-success";
+        statusEl.textContent = "✅ Berhasil! Data evaluasi anak telah tersimpan di Google Spreadsheet dan perangkat.";
+        document.getElementById("eval-form").reset();
+      } catch (err) {
+        statusEl.className = "feedback-banner show fb-retry";
+        statusEl.textContent = "⚠️ Koneksi internet terputus. Data tetap aman tersimpan di tabel perangkat di bawah.";
+      }
+    }
+
+    function renderLocalRecords() {
+      const tbody = document.querySelector("#local-records tbody");
+      const existing = JSON.parse(localStorage.getItem("paud_eval_records") || "[]");
+      tbody.innerHTML = existing.map(r => `
+        <tr>
+          <td>${r.tanggal}</td>
+          <td>${r.nama}</td>
+          <td>${r.kenali}</td>
+          <td>${r.sebut}</td>
+          <td>${r.cocok}</td>
+          <td>${r.jawab}</td>
+          <td>${r.catatan}</td>
+        </tr>
+      `).join("");
+    }
+
+    // Inisialisasi saat halaman dimuat
+    window.onload = () => {
+      initMateri();
+      initSafety();
+      initTeacherLinks();
+    };
+  </script>
+</body>
+</html>
